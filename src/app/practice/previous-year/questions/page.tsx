@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { saveStudySession } from "@/lib/study-tracking";
 
 type Question = {
   question_id: string;
@@ -211,6 +212,29 @@ function PreviousYearPracticeQuestionsContent() {
           data.error || "Unable to submit practice."
         );
       }
+
+      await saveStudySession({
+        activity_type: "previous_year_practice",
+        subject,
+        exam_year: Number(year) || null,
+        total_questions: questionIds.length,
+        attempted: data.attempted || 0,
+        correct: data.correct || 0,
+        wrong: data.wrong || 0,
+        unanswered: data.unanswered || 0,
+        score: data.percentage ?? null,
+        max_score: 100,
+        accuracy: data.accuracy ?? 0,
+        subject_breakdown: {
+          [subject === "General Studies" ? "General Awareness" : subject]: {
+            total_questions: questionIds.length,
+            attempted: data.attempted || 0,
+            correct: data.correct || 0,
+            wrong: data.wrong || 0,
+            unanswered: data.unanswered || 0,
+          },
+        },
+      });
 
       sessionStorage.setItem(
         "ssc_previous_year_practice_result",

@@ -6,6 +6,7 @@ import {
   useState,
 } from "react";
 import Link from "next/link";
+import { getSubjectBreakdown, saveStudySession } from "@/lib/study-tracking";
 import { useRouter } from "next/navigation";
 
 type Question = {
@@ -488,6 +489,21 @@ export default function MockTestPage() {
             "Unable to calculate result."
         );
       }
+
+      // Save the completed result to the signed-in user's dashboard.
+      const subjectBreakdown = getSubjectBreakdown(data.review || []);
+      await saveStudySession({
+        activity_type: "mock_test",
+        total_questions: data.totalQuestions || 100,
+        attempted: data.attempted || 0,
+        correct: data.correct || 0,
+        wrong: data.wrong || 0,
+        unanswered: data.unanswered || 0,
+        score: data.finalScore ?? null,
+        max_score: data.maxMarks ?? 200,
+        accuracy: data.accuracy ?? 0,
+        subject_breakdown: subjectBreakdown,
+      });
 
       // ======================================================
       // SAVE RESULT FOR BACK BUTTON / REVIEW

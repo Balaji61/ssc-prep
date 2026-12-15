@@ -7,6 +7,7 @@ import {
   useState,
 } from "react";
 import Link from "next/link";
+import { getSubjectBreakdown, saveStudySession } from "@/lib/study-tracking";
 import { useSearchParams } from "next/navigation";
 
 type ApiQuestion = {
@@ -755,6 +756,21 @@ function PreviousYearTestContent() {
             ? data.review
             : [],
       };
+
+      const subjectBreakdown = getSubjectBreakdown(finalResult.review || []);
+      await saveStudySession({
+        activity_type: "previous_year_mock",
+        exam_year: Number(finalResult.year) || null,
+        total_questions: finalResult.total_questions,
+        attempted: finalResult.answered,
+        correct: finalResult.correct,
+        wrong: finalResult.wrong,
+        unanswered: finalResult.unanswered,
+        score: finalResult.final_score,
+        max_score: finalResult.max_score,
+        accuracy: finalResult.accuracy,
+        subject_breakdown: subjectBreakdown,
+      });
 
       sessionStorage.setItem(
         "ssc_previous_year_mock_result",

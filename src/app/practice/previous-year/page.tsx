@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import BrandHeader from "@/components/BrandHeader";
+import SiteFooter from "@/components/SiteFooter";
 import { useState } from "react";
 
 const subjects = [
@@ -30,25 +32,8 @@ export default function PreviousYearPracticePage() {
   const [year, setYear] = useState("2025");
 
   return (
-    <main className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <header className="border-b bg-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
-          <Link
-            href="/practice"
-            className="text-xl font-bold text-gray-900"
-          >
-            SSC PREP
-          </Link>
-
-          <Link
-            href="/practice"
-            className="rounded-lg border px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50"
-          >
-            Back to Practice
-          </Link>
-        </div>
-      </header>
+    <main className="min-h-screen bg-[#f7f9fd]">
+      <BrandHeader active="practice" />
 
       <div className="mx-auto max-w-6xl px-4 py-8">
         {/* Page heading */}
@@ -164,6 +149,7 @@ export default function PreviousYearPracticePage() {
           </div>
         </section>
       </div>
+      <SiteFooter />
     </main>
   );
 }

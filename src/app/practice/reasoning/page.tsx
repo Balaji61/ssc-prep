@@ -34,13 +34,13 @@ export default async function ReasoningPage() {
   }));
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-blue-50 to-white px-6 py-12">
-      <div className="mx-auto max-w-6xl">
+    <main className="practice-browser-page min-h-screen px-4 py-8 sm:px-6 sm:py-12">
+      <div className="practice-browser-container mx-auto max-w-6xl">
 
-        <div className="mb-10 text-center">
+        <div className="practice-browser-heading mb-10 text-center">
           <Link
             href="/practice"
-            className="mb-5 inline-block text-sm font-medium text-blue-700 hover:text-blue-900"
+            className="practice-back-link mb-5 inline-flex items-center gap-2 text-sm font-semibold"
           >
             ← Back to Subjects
           </Link>
@@ -67,7 +67,7 @@ export default async function ReasoningPage() {
               href={`/practice/reasoning/${encodeURIComponent(
                 item.category
               )}`}
-              className="group rounded-2xl bg-white p-6 shadow-md transition hover:-translate-y-1 hover:shadow-xl"
+              className="practice-category-card group rounded-2xl bg-white p-6 shadow-md transition hover:-translate-y-1 hover:shadow-xl"
             >
               <div className="text-4xl">
                 {categoryIcons[item.category] || "🧠"}

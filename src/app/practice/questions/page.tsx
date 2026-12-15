@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
+import { saveStudySession } from "@/lib/study-tracking";
 
 type Question = {
   question_id: string;
@@ -265,6 +266,24 @@ export default function QuestionsPage() {
           data.error || "Submission failed"
         );
       }
+
+      await saveStudySession({
+        activity_type: "topic_practice",
+        subject,
+        category,
+        topic,
+        total_questions: questions.length,
+        attempted: (data.correct || 0) + (data.wrong || 0),
+        correct: data.correct || 0,
+        wrong: data.wrong || 0,
+        unanswered: data.unanswered || 0,
+        score: data.score ?? null,
+        max_score: 100,
+        accuracy:
+          (data.correct || 0) + (data.wrong || 0) > 0
+            ? ((data.correct || 0) / ((data.correct || 0) + (data.wrong || 0))) * 100
+            : 0,
+      });
 
       setResult(data);
       setSubmitted(true);

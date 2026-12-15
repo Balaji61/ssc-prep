@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import BrandHeader from "@/components/BrandHeader";
+import SiteFooter from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
   title: "SSC CGL Mock Tests & Previous Year Mock Tests | SSC PREP",
@@ -15,313 +17,48 @@ export const metadata: Metadata = {
   ],
 };
 
+const sections = ["General Intelligence & Reasoning", "General Awareness", "Quantitative Aptitude", "English Comprehension"];
+
+function Metric({ value, label }: { value: string; label: string }) {
+  return <div className="mock-metric"><strong>{value}</strong><span>{label}</span></div>;
+}
+
 export default function MockTestsPage() {
   return (
-    <main className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <header className="border-b bg-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-          <Link href="/" className="text-2xl font-extrabold text-blue-800">
-            SSC PREP
-          </Link>
-
-          <nav className="flex items-center gap-5 text-sm font-semibold text-gray-700">
-            <Link href="/practice" className="hover:text-blue-700">
-              Practice
-            </Link>
-
-            <Link href="/mock-tests" className="text-blue-700">
-              Mock Tests
-            </Link>
-
-            <Link href="/dashboard" className="hover:text-blue-700">
-              Dashboard
-            </Link>
-          </nav>
-        </div>
-      </header>
-
-      {/* Hero */}
-      <section className="bg-gradient-to-b from-blue-50 to-gray-50 px-5 py-14">
-        <div className="mx-auto max-w-6xl text-center">
-          <h1 className="text-4xl font-extrabold tracking-tight text-gray-900 sm:text-5xl">
-            SSC CGL Mock Tests
-          </h1>
-
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-8 text-gray-600">
-            Practice SSC CGL with full-length mock tests and previous year
-            question-based mock tests.
-          </p>
+    <main className="min-h-screen bg-[#f7f9fd]">
+      <BrandHeader active="mock-tests" />
+      <section className="inner-hero mock-hero">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+          <p className="section-eyebrow">EXAM MODE</p>
+          <h1 className="mt-3 max-w-3xl text-4xl font-extrabold tracking-tight text-[#10234a] sm:text-5xl">Practice like it’s<br /><span className="text-[#3567e8]">the real exam.</span></h1>
+          <p className="mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">Build exam confidence with full-length mock tests and previous year question-based tests.</p>
+          <div className="mt-7 flex flex-wrap gap-3"><span className="info-chip"><i /> 100 questions</span><span className="info-chip"><i /> 200 marks</span><span className="info-chip"><i /> Section-wise timing</span></div>
         </div>
       </section>
 
-      {/* Mock Test Cards */}
-      <section className="px-5 pb-16">
-        <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-2">
-          {/* Full Mock Test */}
-          <div className="rounded-3xl border border-gray-200 bg-white p-7 shadow-sm">
-            <div className="mb-6">
-              <span className="inline-flex rounded-full bg-blue-100 px-3 py-1 text-sm font-bold text-blue-700">
-                Full Mock Test
-              </span>
+      <section className="mx-auto grid max-w-7xl gap-5 px-4 py-12 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-16">
+        <article className="mock-option-card mock-option-primary">
+          <div className="flex items-center justify-between"><span className="mock-pill">FULL MOCK TEST</span><span className="mock-card-symbol">◷</span></div>
+          <h2 className="mt-6 text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">SSC CGL Tier-I<br />Full Mock Test</h2>
+          <p className="mt-3 max-w-lg text-sm leading-6 text-slate-600">Take a complete exam-style test with all four sections and timed section-wise practice.</p>
+          <div className="mt-7 grid grid-cols-4 gap-2 sm:gap-3"><Metric value="100" label="Questions" /><Metric value="200" label="Marks" /><Metric value="60m" label="Duration" /><Metric value="−0.50" label="Negative" /></div>
+          <div className="mt-7"><h3 className="text-sm font-extrabold text-slate-800">TEST STRUCTURE</h3><div className="mt-3 space-y-2">{sections.map((s) => <div className="mock-section-row" key={s}><span>{s}</span><b>25 questions <i>·</i> 15 min</b></div>)}</div></div>
+          <div className="mt-6 rounded-2xl bg-blue-50 p-4"><p className="text-xs font-extrabold uppercase tracking-wider text-blue-800">MARKING SCHEME</p><p className="mt-1 text-sm leading-6 text-slate-600">+2 for each correct answer and −0.50 for each incorrect answer. Unanswered questions receive no marks.</p></div>
+          <Link href="/mock-tests/test" className="primary-cta mt-7 w-full">Start full mock test <span>↗</span></Link>
+        </article>
 
-              <h2 className="mt-4 text-2xl font-extrabold text-gray-900">
-                SSC CGL Tier-I Full Mock Test
-              </h2>
-
-              <p className="mt-3 leading-7 text-gray-600">
-                Take a complete SSC CGL Tier-I style mock test with all four
-                sections and timed section-wise practice.
-              </p>
-            </div>
-
-            {/* Overview */}
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-              <InfoCard value="100" label="Questions" />
-              <InfoCard value="200" label="Marks" />
-              <InfoCard value="60 min" label="Time" />
-              <InfoCard value="−0.50" label="Negative" />
-            </div>
-
-            {/* Sections */}
-            <div className="mt-7">
-              <h3 className="text-lg font-bold text-gray-900">
-                Sections
-              </h3>
-
-              <div className="mt-3 space-y-3">
-                <SectionRow
-                  title="General Intelligence & Reasoning"
-                  questions="25 Questions"
-                  time="15 min"
-                />
-
-                <SectionRow
-                  title="General Awareness"
-                  questions="25 Questions"
-                  time="15 min"
-                />
-
-                <SectionRow
-                  title="Quantitative Aptitude"
-                  questions="25 Questions"
-                  time="15 min"
-                />
-
-                <SectionRow
-                  title="English Comprehension"
-                  questions="25 Questions"
-                  time="15 min"
-                />
-              </div>
-            </div>
-
-            {/* Rules */}
-            <div className="mt-7">
-              <h3 className="text-lg font-bold text-gray-900">
-                Important Rules
-              </h3>
-
-              <div className="mt-3 space-y-2">
-                <Rule text="Each section has a 15-minute time limit." />
-                <Rule text="Each correct answer carries 2 marks." />
-                <Rule text="0.50 marks will be deducted for each wrong answer." />
-                <Rule text="You can mark questions for review." />
-                <Rule text="Answers are evaluated after submission." />
-              </div>
-            </div>
-
-            {/* Start */}
-            <div className="mt-8">
-              <Link
-                href="/mock-tests/test"
-                className="block w-full rounded-xl bg-blue-700 px-6 py-3 text-center font-bold text-white transition hover:bg-blue-800"
-              >
-                Start Full Mock Test
-              </Link>
-            </div>
-          </div>
-
-          {/* Previous Year Mock */}
-          <div className="rounded-3xl border border-gray-200 bg-white p-7 shadow-sm">
-            <div className="mb-6">
-              <span className="inline-flex rounded-full bg-green-100 px-3 py-1 text-sm font-bold text-green-700">
-                Previous Year Questions
-              </span>
-
-              <h2 className="mt-4 text-2xl font-extrabold text-gray-900">
-                SSC CGL Previous Year Mock Tests
-              </h2>
-
-              <p className="mt-3 leading-7 text-gray-600">
-                Practice questions collected from previous SSC CGL exams.
-                Select an exam year and attempt a complete 100-question mock
-                test.
-              </p>
-            </div>
-
-            {/* Overview */}
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-              <InfoCard value="100" label="Questions" />
-              <InfoCard value="200" label="Marks" />
-              <InfoCard value="60 min" label="Time" />
-              <InfoCard value="−0.50" label="Negative" />
-            </div>
-
-            {/* Sections */}
-            <div className="mt-7">
-              <h3 className="text-lg font-bold text-gray-900">
-                Sections
-              </h3>
-
-              <div className="mt-3 space-y-3">
-                <SectionRow
-                  title="General Intelligence & Reasoning"
-                  questions="25 Questions"
-                  time="15 min"
-                />
-
-                <SectionRow
-                  title="General Awareness"
-                  questions="25 Questions"
-                  time="15 min"
-                />
-
-                <SectionRow
-                  title="Quantitative Aptitude"
-                  questions="25 Questions"
-                  time="15 min"
-                />
-
-                <SectionRow
-                  title="English Comprehension"
-                  questions="25 Questions"
-                  time="15 min"
-                />
-              </div>
-            </div>
-
-            {/* Information */}
-            <div className="mt-7 rounded-2xl bg-green-50 p-5">
-              <h3 className="font-bold text-green-900">
-                Previous Year Question Pool
-              </h3>
-
-              <p className="mt-2 text-sm leading-6 text-green-800">
-                SSC CGL 2025 is currently available. 
-
-                
-              </p>
-               <p className="mt-2 text-sm leading-6 text-green-800">
-                
-                
-                Questions are selectedfrom the available questions for the selected year.
-              </p>
-
-              <p className="mt-2 text-sm leading-6 text-green-800">
-                More previous exam years can
-                be added later.
-              </p>
-            </div>
-
-            {/* Start */}
-            <div className="mt-8">
-              <Link
-                href="/mock-tests/previous-year"
-                className="block w-full rounded-xl bg-green-700 px-6 py-3 text-center font-bold text-white transition hover:bg-green-800"
-              >
-                Previous Year Mock Tests
-              </Link>
-            </div>
-          </div>
-        </div>
+        <article className="mock-option-card mock-option-previous">
+          <div className="flex items-center justify-between"><span className="mock-pill mock-pill-green">PREVIOUS YEAR QUESTIONS</span><span className="mock-card-symbol mock-card-symbol-green">▤</span></div>
+          <h2 className="mt-6 text-2xl font-extrabold tracking-tight text-slate-950 sm:text-3xl">SSC CGL Previous<br />Year Mock Tests</h2>
+          <p className="mt-3 max-w-lg text-sm leading-6 text-slate-600">Attempt a complete mock test using questions collected from available previous SSC CGL exams.</p>
+          <div className="mt-7 grid grid-cols-4 gap-2 sm:gap-3"><Metric value="100" label="Questions" /><Metric value="200" label="Marks" /><Metric value="60m" label="Duration" /><Metric value="−0.50" label="Negative" /></div>
+          <div className="mt-7"><h3 className="text-sm font-extrabold text-slate-800">TEST STRUCTURE</h3><div className="mt-3 space-y-2">{sections.map((s) => <div className="mock-section-row" key={s}><span>{s}</span><b>25 questions <i>·</i> 15 min</b></div>)}</div></div>
+          <div className="mt-6 rounded-2xl bg-emerald-50 p-4"><p className="text-xs font-extrabold uppercase tracking-wider text-emerald-800">AVAILABLE QUESTION POOL</p><p className="mt-1 text-sm leading-6 text-emerald-900">SSC CGL 2025 is currently available. Questions are selected from the available questions for the selected year.</p><p className="mt-1 text-sm leading-6 text-emerald-800">More previous exam years can be added later.</p></div>
+          <Link href="/mock-tests/previous-year" className="secondary-cta mt-7 w-full justify-center border-emerald-200 text-emerald-800 hover:bg-emerald-50">Explore previous year tests <span>↗</span></Link>
+        </article>
       </section>
-
-      {/* Back to Home */}
-      <section className="px-5 pb-12">
-        <div className="mx-auto max-w-6xl text-center">
-          <Link
-            href="/"
-            className="font-semibold text-gray-600 hover:text-blue-700"
-          >
-            ← Back to Home
-          </Link>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="border-t bg-white px-5 py-8">
-        <div className="mx-auto max-w-6xl text-center text-sm text-gray-600">
-          <div className="flex justify-center gap-5">
-            <Link
-              href="/feedback"
-              className="font-semibold hover:text-blue-700"
-            >
-              Feedback
-            </Link>
-
-            <Link
-              href="/contact"
-              className="font-semibold hover:text-blue-700"
-            >
-              Contact
-            </Link>
-          </div>
-
-          <p className="mt-3">Built for SSC preparation</p>
-        </div>
-      </footer>
+      <div className="pb-12 text-center"><Link href="/" className="text-sm font-bold text-slate-500 transition hover:text-blue-700">← Back to home</Link></div>
+      <SiteFooter />
     </main>
-  );
-}
-
-/* ---------------- Helper Components ---------------- */
-
-function InfoCard({
-  value,
-  label,
-}: {
-  value: string;
-  label: string;
-}) {
-  return (
-    <div className="rounded-2xl bg-gray-50 p-4 text-center">
-      <div className="text-xl font-extrabold text-gray-900">{value}</div>
-      <div className="mt-1 text-xs font-semibold text-gray-500">
-        {label}
-      </div>
-    </div>
-  );
-}
-
-function SectionRow({
-  title,
-  questions,
-  time,
-}: {
-  title: string;
-  questions: string;
-  time: string;
-}) {
-  return (
-    <div className="flex items-center justify-between gap-4 rounded-2xl border border-gray-100 bg-gray-50 p-4">
-      <div>
-        <p className="font-semibold text-gray-900">{title}</p>
-        <p className="mt-1 text-sm text-gray-500">{questions}</p>
-      </div>
-
-      <span className="shrink-0 rounded-full bg-white px-3 py-1 text-sm font-bold text-gray-700">
-        {time}
-      </span>
-    </div>
-  );
-}
-
-function Rule({ text }: { text: string }) {
-  return (
-    <div className="flex gap-3 text-sm leading-6 text-gray-600">
-      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600" />
-      <span>{text}</span>
-    </div>
   );
 }

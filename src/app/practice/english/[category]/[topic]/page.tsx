@@ -130,7 +130,7 @@ export default function PracticeSetupPage() {
         <div className="mx-auto max-w-2xl text-center">
           <button
             onClick={() => router.back()}
-            className="mb-8 font-bold text-blue-700 hover:text-blue-900"
+            className="practice-back-link mb-8 inline-flex items-center gap-2 font-semibold"
           >
             ← Back
           </button>
@@ -157,12 +157,12 @@ export default function PracticeSetupPage() {
   const questionOptions = getQuestionOptions();
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-blue-50 to-white px-4 py-8 sm:px-6 sm:py-12">
-      <div className="mx-auto max-w-2xl">
+    <main className="practice-setup-page min-h-screen px-4 py-8 sm:px-6 sm:py-12">
+      <div className="practice-setup-container mx-auto max-w-2xl">
 
         <button
           onClick={() => router.back()}
-          className="mb-8 font-bold text-blue-700 hover:text-blue-900"
+          className="practice-back-link mb-8 inline-flex items-center gap-2 font-semibold"
         >
           ← Back
         </button>
@@ -185,7 +185,7 @@ export default function PracticeSetupPage() {
           </p>
         </div>
 
-        <div className="rounded-3xl bg-white p-6 shadow-lg sm:p-8">
+        <div className="practice-setup-card rounded-3xl bg-white p-6 shadow-lg sm:p-8">
 
           <section>
             <h2 className="text-xl font-bold text-gray-900">

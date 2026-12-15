@@ -1,356 +1,45 @@
-"use client";
-
 import Link from "next/link";
-import { useState } from "react";
+import BrandHeader from "@/components/BrandHeader";
+import SiteFooter from "@/components/SiteFooter";
 
 const subjects = [
-  {
-    name: "General Awareness",
-    description:
-      "History, Geography, Polity, Economy, Science and Static GK",
-    icon: "📚",
-    href: "/practice/general-awareness",
-    available: true,
-  },
-  {
-    name: "English",
-    description:
-      "Grammar, Vocabulary, Reading Comprehension and more",
-    icon: "✍️",
-    href: "/practice/english",
-    available: true,
-  },
-  {
-    name: "Reasoning",
-    description:
-      "Analogy, Series, Coding-Decoding, Logic and more",
-    icon: "🧠",
-    href: "/practice/reasoning",
-    available: true,
-  },
-  {
-    name: "Quantitative Aptitude",
-    description:
-      "Arithmetic, Algebra, Geometry, Data Interpretation and more",
-    icon: "🔢",
-    href: "/practice/quantitative-aptitude",
-    available: true,
-  },
+  { name: "General Awareness", desc: "History, Geography, Polity, Economy, Science and Static GK.", href: "/practice/general-awareness", symbol: "◎", tag: "Knowledge & facts", tone: "blue" },
+  { name: "Quantitative Aptitude", desc: "Arithmetic, Algebra, Geometry, Trigonometry and Data Interpretation.", href: "/practice/quantitative-aptitude", symbol: "∑", tag: "Numbers & speed", tone: "violet" },
+  { name: "Reasoning", desc: "Analogy, Series, Coding-Decoding, Puzzles and logical thinking.", href: "/practice/reasoning", symbol: "⌘", tag: "Logic & patterns", tone: "amber" },
+  { name: "English", desc: "Grammar, Vocabulary, Reading Comprehension and more.", href: "/practice/english", symbol: "Aa", tag: "Language skills", tone: "teal" },
 ];
 
 export default function PracticePage() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
   return (
-    <main className="min-h-screen bg-gradient-to-b from-blue-50 to-white">
-
-      {/* =====================================================
-          HEADER
-      ===================================================== */}
-
-      <header className="border-b bg-white/90 backdrop-blur">
-        <div className="mx-auto max-w-6xl px-5">
-
-          <div className="flex items-center justify-between py-4">
-
-            {/* Logo */}
-
-            <Link
-              href="/"
-              className="text-2xl font-extrabold tracking-tight text-blue-800"
-              onClick={() => setMenuOpen(false)}
-            >
-              SSC PREP
+    <main className="min-h-screen bg-[#f7f9fd]">
+      <BrandHeader active="practice" />
+      <section className="inner-hero">
+        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+          <div className="max-w-3xl">
+            <p className="section-eyebrow">PRACTICE HUB</p>
+            <h1 className="mt-3 text-4xl font-extrabold tracking-tight text-[#10234a] sm:text-5xl">Build your skills,<br /><span className="text-[#3567e8]">one topic at a time.</span></h1>
+            <p className="mt-5 max-w-2xl text-base leading-7 text-slate-600 sm:text-lg">Choose a subject and work through focused questions at your own pace. Make every practice session count.</p>
+            <div className="mt-7 flex flex-wrap gap-3"><span className="info-chip"><i /> 4 core subjects</span><span className="info-chip"><i /> Topic-wise learning</span><span className="info-chip"><i /> Practice at your pace</span></div>
+          </div>
+          <div className="practice-hero-decoration" aria-hidden="true"><span>01</span><span>FOCUS</span><b>✦</b></div>
+        </div>
+      </section>
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+        <div className="section-heading-row mb-7"><div><p className="section-eyebrow">SELECT A SUBJECT</p><h2 className="section-heading">Where would you like to start?</h2><p className="section-subtitle">Pick a subject to explore its categories and topics.</p></div></div>
+        <div className="grid gap-4 md:grid-cols-2">
+          {subjects.map((s, i) => (
+            <Link href={s.href} key={s.name} className={`practice-subject-card subject-${s.tone}`}>
+              <div className="flex items-start justify-between"><span className="subject-symbol">{s.symbol}</span><span className="subject-index">0{i + 1}</span></div>
+              <div className="mt-6"><span className="subject-tag">{s.tag}</span><h3 className="mt-2 text-2xl font-extrabold tracking-tight text-slate-900">{s.name}</h3><p className="mt-2 max-w-md text-sm leading-6 text-slate-600">{s.desc}</p></div>
+              <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4"><span className="text-sm font-bold text-slate-700">Explore topics</span><span className="card-arrow">↗</span></div>
             </Link>
-
-            {/* Desktop Navigation */}
-
-            <nav className="hidden items-center gap-7 text-base font-semibold sm:flex">
-
-              <Link
-                href="/practice"
-                className="text-blue-700"
-              >
-                Practice
-              </Link>
-
-              <Link
-                href="/mock-tests"
-                className="text-gray-700 transition hover:text-blue-700"
-              >
-                Mock Tests
-              </Link>
-
-              <Link
-                href="/dashboard"
-                className="text-gray-700 transition hover:text-blue-700"
-              >
-                Dashboard
-              </Link>
-
-            </nav>
-
-            {/* Mobile Menu Button */}
-
-            <button
-              type="button"
-              onClick={() =>
-                setMenuOpen(!menuOpen)
-              }
-              className="flex h-11 w-11 items-center justify-center rounded-xl border border-gray-200 bg-white text-2xl text-gray-800 shadow-sm transition hover:bg-gray-50 sm:hidden"
-              aria-label="Toggle navigation menu"
-              aria-expanded={menuOpen}
-            >
-              {menuOpen
-                ? "✕"
-                : "☰"}
-            </button>
-
-          </div>
-
-          {/* Mobile Navigation */}
-
-          {menuOpen && (
-            <nav className="border-t border-gray-100 pb-4 pt-3 sm:hidden">
-
-              <Link
-                href="/practice"
-                onClick={() =>
-                  setMenuOpen(false)
-                }
-                className="block rounded-xl bg-blue-50 px-4 py-3 text-base font-semibold text-blue-700"
-              >
-                📚 Practice
-              </Link>
-
-              <Link
-                href="/mock-tests"
-                onClick={() =>
-                  setMenuOpen(false)
-                }
-                className="mt-1 block rounded-xl px-4 py-3 text-base font-semibold text-gray-800 transition hover:bg-blue-50 hover:text-blue-700"
-              >
-                📝 Mock Tests
-              </Link>
-
-              <Link
-                href="/dashboard"
-                onClick={() =>
-                  setMenuOpen(false)
-                }
-                className="mt-1 block rounded-xl px-4 py-3 text-base font-semibold text-gray-800 transition hover:bg-blue-50 hover:text-blue-700"
-              >
-                📊 Dashboard
-              </Link>
-
-            </nav>
-          )}
-
+          ))}
         </div>
-      </header>
-
-      {/* =====================================================
-          MAIN
-      ===================================================== */}
-
-      <div className="mx-auto max-w-6xl px-5 py-12">
-
-        {/* ===================================================
-            TITLE
-        =================================================== */}
-
-        <div className="text-center">
-
-          <div className="text-5xl">
-            📚
-          </div>
-
-          <h1 className="mt-5 text-4xl font-extrabold text-blue-900 sm:text-5xl">
-            Practice Questions
-          </h1>
-
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-gray-700">
-            Practice SSC questions by subject and topic.
-            Choose a subject below to get started.
-          </p>
-
-        </div>
-
-        {/* ===================================================
-            SUBJECTS
-        =================================================== */}
-
-        <div className="mt-12 grid gap-6 sm:grid-cols-2">
-
-          {subjects.map(
-            (subject) => {
-
-              if (subject.available) {
-                return (
-                  <Link
-                    key={subject.name}
-                    href={subject.href}
-                    className="group rounded-3xl border-2 border-transparent bg-white p-7 shadow-md transition hover:-translate-y-1 hover:border-blue-200 hover:shadow-xl"
-                  >
-
-                    <div className="flex items-start justify-between">
-
-                      <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-50 text-4xl">
-                        {subject.icon}
-                      </div>
-
-                      <span className="rounded-full bg-green-100 px-3 py-1 text-sm font-bold text-green-700">
-                        Available
-                      </span>
-
-                    </div>
-
-                    <h2 className="mt-6 text-2xl font-bold text-gray-900 group-hover:text-blue-700">
-                      {subject.name}
-                    </h2>
-
-                    <p className="mt-3 leading-7 text-gray-700">
-                      {subject.description}
-                    </p>
-
-                    <div className="mt-6 font-bold text-blue-700">
-                      Start Practicing →
-                    </div>
-
-                  </Link>
-                );
-              }
-
-              return (
-                <div
-                  key={subject.name}
-                  className="rounded-3xl border-2 border-gray-200 bg-white p-7 shadow-sm"
-                >
-
-                  <div className="flex items-start justify-between">
-
-                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gray-100 text-4xl grayscale">
-                      {subject.icon}
-                    </div>
-
-                    <span className="rounded-full bg-gray-100 px-3 py-1 text-sm font-bold text-gray-600">
-                      Coming Soon
-                    </span>
-
-                  </div>
-
-                  <h2 className="mt-6 text-2xl font-bold text-gray-700">
-                    {subject.name}
-                  </h2>
-
-                  <p className="mt-3 leading-7 text-gray-600">
-                    {subject.description}
-                  </p>
-
-                  <div className="mt-6 font-semibold text-gray-500">
-                    Questions will be added soon
-                  </div>
-
-                </div>
-              );
-            }
-          )}
-
-        </div>
-
-        {/* ===================================================
-            PREVIOUS YEAR PRACTICE
-        =================================================== */}
-
-        <Link
-          href="/practice/previous-year"
-          className="group mt-12 block rounded-3xl border-2 border-blue-200 bg-white p-7 shadow-md transition hover:-translate-y-1 hover:border-blue-400 hover:shadow-xl sm:p-10"
-        >
-
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-
-            <div>
-
-              <div className="flex flex-wrap items-center gap-3">
-
-                <span className="rounded-full bg-green-100 px-3 py-1 text-sm font-bold text-green-700">
-                  Available
-                </span>
-
-                <span className="rounded-full bg-blue-100 px-3 py-1 text-sm font-bold text-blue-800">
-                  SSC CGL 2025
-                </span>
-
-              </div>
-
-              <h2 className="mt-4 text-3xl font-extrabold text-gray-900 group-hover:text-blue-700">
-                Previous Year Practice
-              </h2>
-
-              <p className="mt-3 max-w-2xl leading-7 text-gray-700">
-                Practice SSC CGL previous year questions
-                by exam year and subject. Choose the
-                number of questions and practice questions
-                from the actual previous year question bank.
-              </p>
-
-              <div className="mt-5 font-bold text-blue-700">
-                Practice Previous Year Questions →
-              </div>
-
-            </div>
-
-            <div className="shrink-0 text-6xl">
-              📄
-            </div>
-
-          </div>
-
+        <Link href="/practice/previous-year" className="previous-practice-card mt-6">
+          <div className="previous-practice-icon">▤</div><div className="min-w-0 flex-1"><span className="text-xs font-extrabold uppercase tracking-[.16em] text-blue-200">PAST PAPERS</span><h3 className="mt-1 text-xl font-extrabold text-white sm:text-2xl">Previous Year Practice</h3><p className="mt-2 max-w-2xl text-sm leading-6 text-blue-100">Practice questions from available SSC CGL exam years, organized by year and subject.</p></div><span className="previous-practice-arrow">↗</span>
         </Link>
-
-        {/* ===================================================
-            MOCK TEST SECTION
-        =================================================== */}
-
-        <Link
-          href="/mock-tests"
-          className="group mt-6 block rounded-3xl bg-blue-900 p-7 text-white shadow-xl transition hover:-translate-y-1 hover:bg-blue-950 hover:shadow-2xl sm:p-10"
-        >
-
-          <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-
-            <div>
-
-              <p className="font-semibold text-green-300">
-                Available
-              </p>
-
-              <h2 className="mt-2 text-3xl font-extrabold group-hover:text-blue-100">
-                SSC Mock Tests
-              </h2>
-
-              <p className="mt-3 max-w-xl leading-7 text-blue-100">
-                Full exam-style tests with mixed questions,
-                sectional timing, question navigation,
-                mark for review and detailed performance review.
-              </p>
-
-              <div className="mt-5 font-bold text-white">
-                Start a Mock Test →
-              </div>
-
-            </div>
-
-            <div className="shrink-0 text-6xl">
-              📝
-            </div>
-
-          </div>
-
-        </Link>
-
-      </div>
-
+      </section>
+      <SiteFooter />
     </main>
   );
 }
