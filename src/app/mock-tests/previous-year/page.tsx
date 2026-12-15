@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import BrandHeader from "@/components/BrandHeader";
+import SiteFooter from "@/components/SiteFooter";
 
 export const metadata: Metadata = {
   title: "SSC CGL Previous Year Mock Tests | SSC PREP",
@@ -31,41 +33,8 @@ const previousYearTests = [
 
 export default function PreviousYearMockPage() {
   return (
-    <main className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <header className="border-b bg-white">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
-          <Link
-            href="/"
-            className="text-2xl font-extrabold text-blue-800"
-          >
-            SSC PREP
-          </Link>
-
-          <nav className="flex items-center gap-5 text-sm font-semibold text-gray-700">
-            <Link
-              href="/practice"
-              className="hover:text-blue-700"
-            >
-              Practice
-            </Link>
-
-            <Link
-              href="/mock-tests"
-              className="text-blue-700"
-            >
-              Mock Tests
-            </Link>
-
-            <Link
-              href="/dashboard"
-              className="hover:text-blue-700"
-            >
-              Dashboard
-            </Link>
-          </nav>
-        </div>
-      </header>
+    <main className="min-h-screen bg-[#f7f9fd]">
+      <BrandHeader active="mock-tests" />
 
       {/* Hero */}
       <section className="bg-gradient-to-b from-blue-50 to-gray-50 px-5 py-14">
@@ -221,30 +190,7 @@ export default function PreviousYearMockPage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="border-t bg-white px-5 py-8">
-        <div className="mx-auto max-w-6xl text-center text-sm text-gray-700">
-          <div className="flex justify-center gap-5">
-            <Link
-              href="/feedback"
-              className="font-semibold hover:text-blue-700"
-            >
-              Feedback
-            </Link>
-
-            <Link
-              href="/contact"
-              className="font-semibold hover:text-blue-700"
-            >
-              Contact
-            </Link>
-          </div>
-
-          <p className="mt-3">
-            Built for SSC preparation
-          </p>
-        </div>
-      </footer>
+      <SiteFooter />
     </main>
   );
 }

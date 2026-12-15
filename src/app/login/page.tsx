@@ -52,15 +52,15 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen bg-gradient-to-b from-blue-50 via-white to-white px-5 py-10">
-      <div className="mx-auto flex min-h-[90vh] max-w-md items-center justify-center">
-        <div className="w-full rounded-3xl bg-white p-7 shadow-xl sm:p-9">
+    <main className="auth-page min-h-screen px-5 py-8 sm:py-12">
+      <div className="auth-layout mx-auto flex min-h-[88vh] max-w-5xl items-center justify-center">
+        <div className="auth-card w-full rounded-3xl bg-white p-7 sm:p-10">
 
           {/* Logo */}
           <div className="text-center">
             <Link
               href="/"
-              className="text-2xl font-extrabold tracking-tight text-blue-800"
+              className="auth-brand text-2xl font-extrabold tracking-tight text-blue-800"
             >
               SSC PREP
             </Link>
@@ -96,7 +96,7 @@ export default function LoginPage() {
                 }
                 placeholder="Enter your email"
                 autoComplete="email"
-                className="w-full rounded-xl border border-gray-300 px-4 py-3 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+                className="auth-input w-full rounded-xl border border-gray-300 px-4 py-3 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
               />
             </div>
 
@@ -118,7 +118,7 @@ export default function LoginPage() {
                 }
                 placeholder="Enter your password"
                 autoComplete="current-password"
-                className="w-full rounded-xl border border-gray-300 px-4 py-3 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+                className="auth-input w-full rounded-xl border border-gray-300 px-4 py-3 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
               />
             </div>
 
@@ -133,7 +133,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full rounded-xl bg-blue-700 px-5 py-3.5 text-base font-bold text-white shadow-md transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60"
+              className="auth-submit w-full rounded-xl bg-blue-700 px-5 py-3.5 text-base font-bold text-white shadow-md transition hover:bg-blue-800 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? "Logging in..." : "Login"}
             </button>
